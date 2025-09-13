@@ -254,7 +254,7 @@ console.log(usuarios.filter(filtrarPorEdad30));
 
 
 // Descurrificación
-const sumaNormal = (a, b) => a + b;
+/* const sumaNormal = (a, b) => a + b;
 const sumaCurried = (a) => (b) => a + b; // función currificada
 const sumaNormal2 = (a, b) => sumaCurried(a)(b); // función que descurrificada a sumaCurried
 console.log(sumaNormal(2, 3)); // 5
@@ -262,7 +262,157 @@ console.log(sumaNormal2(2, 3)); // 5
 
 const persona1 = { nombre: "Ana", edad: 30 };
 let {nombre, edad} = persona1; // Desestructuración de las propiedades en variables
-console.log(nombre);
+console.log(nombre); */
 
 
 // QUEDA PENDIENTE (THIS)
+
+/* const boton = document.getElementById("boton")
+boton.addEventListener("click", () => {    
+    "use strict";
+    //console.log(this);
+    nombre = "Juan";
+    console.log(nombre);
+    
+}) */
+
+// This en Objetos
+/* const persona = {
+    nombre:"Noelia",
+    apellido:"Fernandez",
+    darNombre() {
+        return (this.nombre + " " + this.apellido).toUpperCase();
+    },
+    saludar() {
+        console.log("Hola, soy " + this.darNombre());
+    }
+} */
+
+// This en Clases
+/* class Persona {
+    constructor(valor1, valor2) {
+        this.nombre = valor1;
+        this.apellido = valor2;
+    }
+    darNombre() {
+        return (this.nombre + " " + this.apellido).toUpperCase();
+    }
+    saludar() {
+        console.log("Hola, soy " + this.darNombre());
+    }
+}
+
+persona.saludar();
+const persona1 = new Persona("Noelia", "Fernandez");
+persona1.saludar(); */
+
+// This en Funciones
+/* "use strict";
+function saludar() {
+    console.log(this);
+}
+
+saludar(); */
+
+
+/* const persona = {
+    nombre: "Carlos",
+    obtenerNombre() {
+        console.log(this.nombre);
+    }
+}; */
+
+/* persona.obtenerNombre(); // funciona
+const fn = persona.obtenerNombre;
+fn(); // undefined (porque `this` apunta a `window` en modo no estricto 
+console.log(persona.obtenerNombre()); // No funciona */
+
+// método bind()
+/* const personaje = {dni:11222333, nombre:"Juan Perez"};
+const fnBind = persona.obtenerNombre.bind(personaje);
+fnBind(); // "Juan Perez" */
+
+// Uso this en arrow functions
+const persona = {
+    nombre: "Carlos",
+    /* obtenerNombre() { // obtenerNombre declarado como función tradicional
+        console.log(this.nombre);
+    } */
+    /* obtenerNombre:() => { // obtenerNombre declarado como función flecha [NO FUNCIONA]
+        console.log(this.nombre);
+    } */
+    obtenerNombre:function() {
+        // Opción #1 declarando una arrow function con nombre
+        /* const mostrar = () => {
+            console.log(this.nombre);
+        }
+        mostrar(); */
+
+        // Opción #2 declarando y ejecutando una arrow function anónima (solo se ejecuta 1 vez)
+        (() => {
+            console.log(this.nombre);
+        })();
+    }
+};
+
+//persona.obtenerNombre();
+
+// This en Eventos
+const boton = document.getElementById("boton");
+/* boton.addEventListener("click", function() {
+    console.log(this); // Hace referencia al botón donde se disparó el Evento
+}) */
+boton.addEventListener("click", () => {
+    console.log(this); // Hace referencia al objeto window
+})
+
+// This en call, apply y bind
+// This en call
+/* function saludar() {
+    console.log(`Hola, soy ${this.nombre}`);
+}
+
+const persona2 = {id:1, nombre:"Juan Perez"}
+saludar.call(persona2) */
+
+// This en apply
+/* function saludar(ciudad, provincia) {
+    console.log(`Hola soy ${this.nombre} y vivo en ${ciudad}, ${provincia}`);
+}
+
+//saludar();
+const persona2 = {id:1, nombre:"Juan Perez"};
+saludar.apply(persona2, ["Palermo", "Buenos Aires", "Argentina"]); */
+
+// This en bind
+/* function saludar() {
+    console.log(`Hola soy ${this.nombre}`);
+}
+
+const persona2 = {id:1, nombre:"Juan Perez"};
+saludar.bind(persona2)(); */
+
+
+// This en Clases #2
+class Persona {
+    constructor(nombre) {
+        this.nombre = nombre;
+    }
+    saludar() {
+        //console.log(`Hola, soy ${this.nombre}`); // [FUNCIONA]
+        
+        /* function mensaje() {
+            console.log(`Hola, soy ${this.nombre}`); // [NO FUNCIONA con función tradicional]
+        }
+        mensaje(); */
+        
+        const mensaje = () => {
+            console.log(`Hola, soy ${this.nombre}`); // [FUNCIONA]
+        }
+        mensaje();
+    }
+}
+
+const p1 = new Persona("Carlos");
+console.log(p1.nombre);
+p1.saludar(); // undefined
