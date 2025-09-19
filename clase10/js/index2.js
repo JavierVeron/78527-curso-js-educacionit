@@ -64,5 +64,3 @@ localStorage.removeItem("edad")
 
 // Elimina todas las localStorage
 localStorage.clear();
-
-// PENDIENTE: COMO ALMACENAR LOCALSTORAGE CON OBJETOS Y ARRAYS
